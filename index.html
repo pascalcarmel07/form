@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet 2 - Formulaire d'inscription</title>
+<!-- Police utilisé : Outfit -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<style>
+  /* variables de couleurs */
+  :root {
+    --police: "Outfit", "Segoe UI", sans-serif;
+    --fond: #e3eafc;
+    --carte: #ffffff;
+    --texte: #14204a;
+    --discret: #55618a;
+    --bordure: #8793b8;
+    --champ: #f6f8fe;
+    --accent: #1d3fbb;
+    --accent-fonce: #142c85;
+    --bouton: #ff7a59;
+    --bouton-survol: #ff6640;
+    --onglets: #cad6f7;
+    --succes: #1b6e3f;
+    --succes-fond: #eef8f1;
+    --erreur: #b3261e;
+    --erreur-fond: #fdf1f0;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--fond);
+    color: var(--texte);
+    font: 16px/1.45 var(--police);
+  }
+
+  main { max-width: 540px; margin: 0 auto; }
+
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--bouton); outline-offset: 2px; }
+
+  /* Choix de l'état à montrer */
+  .demo {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--onglets);
+  }
+  .demo button {
+    flex: 1;
+    padding: 9px 6px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--accent-fonce);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .demo button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgb(20 44 133 / .22); }
+
+  /* Carte */
+  form {
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--carte);
+    box-shadow: 0 14px 36px rgb(20 44 133 / .16);
+  }
+  header { padding: 24px 28px 22px; background: var(--accent); color: #fff; }
+  h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+  header p { margin: 6px 0 0; color: #dbe4ff; }
+  .corps { padding: 24px 28px 28px; }
+
+  /* Champs */
+  .ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .champ { margin-bottom: 10px; }
+  label { display: block; margin-bottom: 5px; font-size: 15px; font-weight: 600; }
+  input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid var(--bordure);
+    border-radius: 10px;
+    background: var(--champ);
+    color: inherit;
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+  }
+  input:hover { border-color: var(--accent); }
+  input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(29 63 187 / .18);
+  }
+  /* Hauteur */
+  .message { min-height: 20px; margin: 4px 0 0; color: var(--discret); font-size: 14px; }
+
+  .valide input { border-color: var(--succes); background: var(--succes-fond); }
+  .valide .message { color: var(--succes); }
+  .invalide input { border-color: var(--erreur); background: var(--erreur-fond); }
+  .invalide .message { color: var(--erreur); }
+
+  /*  masquer le mot de passe */
+  .secret { position: relative; }
+  .secret input { padding-right: 54px; }
+  .secret input::-ms-reveal { display: none; } /* évite un deuxième oeil sur Edge */
+  .oeil {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--discret);
+  }
+  .oeil:hover { color: var(--accent); }
+  .oeil svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* quand le mot de passe est visible */
+  .oeil .barre { display: none; }
+  .oeil.visible .barre { display: block; }
+
+  /* Envoi */
+  .envoyer {
+    width: 100%;
+    height: 52px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--bouton);
+    color: #2a0d04;
+    font-size: 17px;
+    font-weight: 700;
+    transition: background-color .15s;
+  }
+  .envoyer:hover { background: var(--bouton-survol); }
+  .envoyer:focus-visible { outline-color: var(--accent); }
+
+  .bilan { margin: 14px 0 0; padding: 11px 14px; border-radius: 10px; font-weight: 600; }
+  .bilan:empty { display: none; }
+  .bilan.ok { background: var(--succes-fond); color: var(--succes); }
+  .bilan.ko { background: var(--erreur-fond); color: var(--erreur); }
+
+  @media (max-width: 460px) {
+    .ligne { grid-template-columns: 1fr; }
+    header, .corps { padding-left: 20px; padding-right: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <!-- En tête-->
+  <div class="demo" role="group" aria-label="État du formulaire à afficher">
+    <button type="button" data-etat="vide">1. Non rempli</button>
+    <button type="button" data-etat="valide">2. Bien rempli</button>
+    <button type="button" data-etat="invalide">3. Mal rempli</button>
+  </div>
+
+  <!-- Debut du formulaires -->
+  <form id="inscription" novalidate>
+    <header>
+      <h1>Créer un compte</h1>
+      <p>Tous les champs sont obligatoires.</p>
+    </header>
+
+    <div class="corps">
+      <div class="ligne">
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input id="nom" name="nom" type="text" autocomplete="family-name" required aria-describedby="nom-message">
+          <p class="message" id="nom-message"></p>
+        </div>
+        <div class="champ">
+          <label for="prenom">Prénom</label>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="prenom-message">
+          <p class="message" id="prenom-message"></p>
+        </div>
+      </div>
+
+      <div class="champ">
+        <label for="email">Adresse mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-message">
+        <p class="message" id="email-message"></p>
+      </div>
+
+      <div class="champ">
+        <label for="motDePasse">Mot de passe</label>
+        <div class="secret">
+          <input id="motDePasse" name="motDePasse" type="password" autocomplete="new-password" required aria-describedby="motDePasse-message">
+          <button class="oeil" type="button" data-cible="motDePasse" aria-label="Afficher le mot de passe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="barre" d="M4 3l16 18"/></svg>
+          </button>
+        </div>
+        <p class="message" id="motDePasse-message"></p>
+      </div>
+
+      <div class="champ">
+        <label for="confirmation">Confirmation du mot de passe</label>
+        <div class="secret">
+          <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" required aria-describedby="confirmation-message">
+          <button class="oeil" type="button" data-cible="confirmation" aria-label="Afficher la confirmation du mot de passe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="barre" d="M4 3l16 18"/></svg>
+          </button>
+        </div>
+        <p class="message" id="confirmation-message"></p>
+      </div>
+
+      <button class="envoyer" type="submit">S'inscrire</button>
+      <p class="bilan" id="bilan" role="status"></p>
+    </div>
+  </form>
+</main>
+
+<script>
+  const formulaire = document.getElementById("inscription");
+  const bilan = document.getElementById("bilan");
+  const boutonsDemo = document.querySelectorAll("[data-etat]");
+  const yeux = document.querySelectorAll(".oeil");
+  const champ = (id) => document.getElementById(id);
+
+  //caractères accepté
+  const REGEX_NOM = /^\p{L}[\p{L}' ’-]*\p{L}$/u;
+  const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  // Texte d'aide affiché si les infos ne sont pas correcte
+  const aides = { motDePasse: "8 caractères minimum, avec une lettre et un chiffre." };
+
+  // fonction pour les messages validations
+  const regles = {
+    nom(valeur) {
+      if (!valeur.trim()) return "Saisissez votre nom.";
+      return REGEX_NOM.test(valeur.trim()) ? "" : "2 lettres minimum, sans chiffre.";
+    },
+    prenom(valeur) {
+      if (!valeur.trim()) return "Saisissez votre prénom.";
+      return REGEX_NOM.test(valeur.trim()) ? "" : "2 lettres minimum, sans chiffre.";
+    },
+    email(valeur) {
+      if (!valeur.trim()) return "Saisissez votre adresse mail.";
+      return REGEX_EMAIL.test(valeur.trim()) ? "" : "Adresse incorrecte. Exemple : nom@gmail.com";
+    },
+    motDePasse(valeur) {
+      if (!valeur) return "Choisissez un mot de passe.";
+      if (valeur.length < 8) return "Trop court : 8 caractères minimum.";
+      if (!/\p{L}/u.test(valeur) || !/\d/.test(valeur)) return "Ajoutez au moins une lettre et un chiffre.";
+      return "";
+    },
+    confirmation(valeur) {
+      if (!valeur) return "Confirmez votre mot de passe.";
+      return valeur === champ("motDePasse").value ? "" : "Les deux mots de passe sont différents.";
+    }
+  };
+  const identifiants = Object.keys(regles);
+
+  function validerChamp(id) {
+    const input = champ(id);
+    const erreur = regles[id](input.value);
+    const bloc = input.closest(".champ");
+    bloc.classList.toggle("invalide", erreur !== "");
+    bloc.classList.toggle("valide", erreur === "");
+    input.setAttribute("aria-invalid", String(erreur !== ""));
+    champ(id + "-message").textContent = erreur ? "✗ " + erreur : "✓ Correct";
+    return erreur === "";
+  }
+
+  function effacerEtat(id) {
+    champ(id).closest(".champ").classList.remove("valide", "invalide");
+    champ(id).removeAttribute("aria-invalid");
+    champ(id + "-message").textContent = aides[id] ?? "";
+  }
+
+  function afficherBilan(texte, classe) {
+    bilan.textContent = texte;
+    bilan.className = "bilan " + classe;
+  }
+
+  // Valide tout et renvoie la liste des champs en erreur
+  const validerTout = () => identifiants.filter((id) => !validerChamp(id));
+
+  // Affiche ou masque un mot de passe
+  function reglerVisibilite(oeil, visible) {
+    const nom = oeil.dataset.cible === "motDePasse" ? "le mot de passe" : "la confirmation du mot de passe";
+    champ(oeil.dataset.cible).type = visible ? "text" : "password";
+    oeil.classList.toggle("visible", visible);
+    oeil.setAttribute("aria-label", (visible ? "Masquer " : "Afficher ") + nom);
+  }
+
+  yeux.forEach((oeil) => {
+    // Garde le curseur dans le champ quand on clique sur l'oeil
+    oeil.addEventListener("mousedown", (evenement) => evenement.preventDefault());
+    oeil.addEventListener("click", () => {
+      reglerVisibilite(oeil, champ(oeil.dataset.cible).type === "password");
+    });
+  });
+
+  identifiants.forEach((id) => {
+    const input = champ(id);
+    const dejaVerifie = (autre) => champ(autre).hasAttribute("aria-invalid");
+
+    // Première vérification en quittant le champ, pour ne pas gêner la saisie
+    input.addEventListener("blur", () => { if (input.value) validerChamp(id); });
+
+    //  mise à jour en direct pendant la correction
+    input.addEventListener("input", () => {
+      afficherBilan("", "");
+      if (dejaVerifie(id)) validerChamp(id);
+      if (id === "motDePasse" && dejaVerifie("confirmation")) validerChamp("confirmation");
+    });
+  });
+
+  formulaire.addEventListener("submit", (evenement) => {
+    evenement.preventDefault();
+    const erreurs = validerTout();
+    if (erreurs.length) {
+      afficherBilan("Champs à corriger : " + erreurs.length, "ko");
+      champ(erreurs[0]).focus();
+      return;
+    }
+    //  envoi des données au serveur en HTTPS, avec fetch()
+    afficherBilan("Formulaire valide.", "ok");
+  });
+
+  // --- Test pour voir si les formulaires marches---
+  const exemples = {
+    vide: {},
+    valide: {
+      nom: "GUEZO", prenom: "Pascal Carmel", email: "pascal.carmel07@gmail.com",
+      motDePasse: "hensa2027", confirmation: "hensa2027"
+    },
+    invalide: {
+      nom: "salle6", prenom: "mincraft7", email: "min.dupont@",
+      motDePasse: "a462bc", confirmation: "ab6252d"
+    }
+  };
+
+  function afficherEtat(etat) {
+    identifiants.forEach((id) => {
+      champ(id).value = exemples[etat][id] ?? "";
+      effacerEtat(id);
+    });
+    yeux.forEach((oeil) => reglerVisibilite(oeil, false));
+    afficherBilan("", "");
+    if (etat !== "vide") validerTout();
+    boutonsDemo.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.etat === etat)));
+  }
+
+  boutonsDemo.forEach((b) => b.addEventListener("click", () => afficherEtat(b.dataset.etat)));
+  afficherEtat("vide");
+</script>
+</body>
+</html>

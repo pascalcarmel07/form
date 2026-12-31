@@ -187,26 +187,26 @@
       <div class="ligne">
         <div class="champ">
           <label for="nom">Nom</label>
-          <input id="nom" name="nom" type="text" autocomplete="family-name" required aria-describedby="nom-message">
+          <input id="nom" name="nom" type="text" autocomplete="family-name" required aria-describedby="nom-message" placeholder="Renseigner votre nom>
           <p class="message" id="nom-message"></p>
         </div>
         <div class="champ">
-          <label for="prenom">Prénom</label>
-          <input id="prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="prenom-message">
+          <label for="prenom">Prénoms</label>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="prenom-message" placeholder="Renseigner votre prénoms">
           <p class="message" id="prenom-message"></p>
         </div>
       </div>
 
       <div class="champ">
         <label for="email">Adresse mail</label>
-        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-message">
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-message" placeholder="identifiants@mail.com">
         <p class="message" id="email-message"></p>
       </div>
 
       <div class="champ">
         <label for="motDePasse">Mot de passe</label>
         <div class="secret">
-          <input id="motDePasse" name="motDePasse" type="password" autocomplete="new-password" required aria-describedby="motDePasse-message">
+          <input id="motDePasse" name="motDePasse" type="password" autocomplete="new-password" required aria-describedby="motDePasse-message" placeholder="8 caractères minimum">
           <button class="oeil" type="button" data-cible="motDePasse" aria-label="Afficher le mot de passe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="barre" d="M4 3l16 18"/></svg>
           </button>
@@ -217,7 +217,7 @@
       <div class="champ">
         <label for="confirmation">Confirmation du mot de passe</label>
         <div class="secret">
-          <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" required aria-describedby="confirmation-message">
+          <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" required aria-describedby="confirmation-message" placeholder="Retaper les caractères">
           <button class="oeil" type="button" data-cible="confirmation" aria-label="Afficher la confirmation du mot de passe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="barre" d="M4 3l16 18"/></svg>
           </button>
